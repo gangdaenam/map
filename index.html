@@ -167,6 +167,17 @@ body.mask .th img{filter:blur(9px) grayscale(.4)}
   #pane{width:100%;top:auto;height:72vh;border-left:0;border-top:2px solid var(--ink);border-radius:18px 18px 0 0;transform:translateY(100%)}
   #q{width:140px}.title span{display:none}#legend{display:none}
   .th{width:120px;height:68px}
+  .tabs a{padding:0 11px;font-size:14px;white-space:nowrap}
+  #hd::before{content:'';float:right;width:40px;height:34px}
+}
+@media (max-width:420px){
+  /* 갤럭시(360px)에서 탭 글자가 두 줄로 쪼개지던 것 (2026-12-06) */
+  #bar{left:10px;right:10px;top:10px;gap:8px}
+  .tabs{height:40px}
+  .tabs a{padding:0 8px;font-size:13px;letter-spacing:-.3px}
+  .bd{margin-right:4px;width:15px;height:12px}.bd.yt::after{left:6px;top:2.5px}
+  .bd.ig{width:13px;height:13px}.bd.ig::after{left:3px;top:3px;width:4px;height:4px}
+  .title{padding:8px 13px}.title b{font-size:18px}
 }
 .insl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.insl a{font-size:12.5px;padding:4px 9px;border:1px solid #ddd;border-radius:14px;color:#333;text-decoration:none;background:#fff}.insl a.onmap{border-color:#141414;background:#FFF3B8;font-weight:700}
 </style>
@@ -399,8 +410,16 @@ fit();applyMask();
 #info h3{font-size:14px;font-weight:900;margin:14px 0 2px}
 #info p{margin:0} #info .sm{font-size:12px;color:#77777E}
 #info button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:#141414;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+#info .card{position:relative;padding-bottom:0}
+#info .go{position:sticky;bottom:0;background:#fff;padding:12px 0 16px;margin-top:10px;box-shadow:0 -14px 14px -6px #fff}
+#info .go button{margin-top:0}
+#info .xx{position:sticky;top:0;float:right;margin:-6px -8px 0 8px;width:40px;height:40px;padding:0;border-radius:50%;background:#F0EEE8;color:#141414;font-size:22px;line-height:40px}
+#mhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,20,20,.88);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:22px;z-index:40;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+#mhint.on{opacity:1}
+@media (max-width:760px){#info{padding:10px} #info .card{max-height:92vh;padding:18px 18px 0}}
 </style>
 <div id="info"><div class="card">
+<button class="xx" aria-label="닫기" onclick="closeInfo()">×</button>
 <h2>부업강의 지도</h2>
 <p class="sm">강대남 | 강의 대신 들어주는 남자 · 업데이트 2026-12-06</p>
 <h3>왜 만들었나</h3>
@@ -415,8 +434,15 @@ fit();applyMask();
 <p>사이트 이름을 '강의·사기·환불·피해' 같은 말과 함께 구글·네이버·소비자고발센터에서 찾아(2026-12-05), 그 회사·사이트를 가리키는 게 분명한 <b>보도, 기관 제재, 소비자 고발 글, 수강생 글</b>만 사람이 골라 붙였어요. 보도는 보도 시점의 내용이고, 고발 글·수강생 글은 쓴 사람의 주장이에요. <b>사기라는 뜻이 아니고, 확인된 사실이라는 뜻도 아니에요.</b> 그런 글이 있다는 표시예요. 한 사람만 겨냥한 글이나 명단·소문 글은 넣지 않았어요.</p>
 <h3>틀린 곳이 있으면</h3>
 <p><b>강대남 유튜브 채널 댓글</b>로 알려 주세요. 확인하고 고칩니다.</p>
-<button onclick="document.getElementById('info').classList.add('hide')">지도 보기</button>
+<div class="go"><button onclick="closeInfo()">지도 보기</button></div>
 </div></div>
-<script>document.getElementById('infob').onclick=()=>document.getElementById('info').classList.remove('hide')</script>
+<div id="mhint">두 손가락으로 확대 · 칸을 누르면 자세히</div>
+<script>
+let hinted=false;
+function closeInfo(){document.getElementById('info').classList.add('hide');
+  if(!hinted&&innerWidth<=760){hinted=true;const h=document.getElementById('mhint');h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4000)}}
+document.getElementById('info').addEventListener('click',e=>{if(e.target.id==='info')closeInfo()});
+document.getElementById('infob').onclick=()=>document.getElementById('info').classList.remove('hide');
+</script>
 </body>
 </html>
